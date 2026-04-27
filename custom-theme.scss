@@ -1,0 +1,51 @@
+import { ArticleResource, TopHeadlinesResponse } from './top-headlines-response';
+import { Article } from '../domain/model/article.entity';
+import { LogoDevApi } from '../../shared/infrastructure/logo-dev-api';
+
+/**
+ * Maps article resources from the news API into Article domain entities.
+ */
+export class ArticleAssembler {
+  /** Shared logo provider dependency kept for assembler consistency. */
+  static logoApi: LogoDevApi;
+
+  /**
+   * Configures the logo provider dependency for static mapping operations.
+   *
+   * @param logoApi - Service used by related assemblers during enrichment.
+   */
+  static withLogoApi(logoApi: LogoDevApi) {
+    this.logoApi = logoApi;
+    return this;
+  }
+
+  /**
+   * Converts a provider article resource into an Article entity.
+   *
+   * @param resource - Raw article object returned by the provider.
+   */
+  static toEntityFromResource(resource: ArticleResource): Article {
+    return {
+      source: {
+        id: resource.source.id || '',
+        name: resource.source.name,
+        url: '',
+        urlToLogo: '',
+      },
+      title: resource.title,
+      description: resource.description || '',
+      url: resource.url,
+      urlToImage: resource.urlToImage || '',
+      publishedAt: resource.publishedAt,
+    };
+  }
+
+  /**
+   * Converts a top-headlines payload into Article entities.
+   *
+   * @param response - Provider response with article resources.
+   */
+  static toEntitiesFromResponse(response: TopHeadlinesResponse): Article[] {
+    return response.articles.map((article) => this.toEntityFromResource(article));
+  }
+}

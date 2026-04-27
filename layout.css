@@ -1,0 +1,34 @@
+import {Source} from './source.entity';
+
+/**
+ * Represents a published article in the News bounded context.
+ */
+export class Article {
+  /** Article headline used as the primary title in presentation components. */
+  title: string;
+  /** Optional summary text describing the article body. */
+  description: string;
+  /** Absolute URL to the article content in the source site. */
+  url: string;
+  /** Optional image URL used for article cards. */
+  urlToImage: string;
+  /** Publication timestamp (ISO-8601 string from the provider). */
+  publishedAt: string;
+  /** Source that published the article. */
+  source: Source;
+
+  /**
+   * Creates an empty article placeholder.
+   *
+   * @remarks
+   * Infrastructure assemblers and application services populate the entity.
+   */
+  constructor() {
+    this.title = '';
+    this.description = '';
+    this.url = '';
+    this.urlToImage = '';
+    this.publishedAt = '';
+    this.source = new Source();
+  }
+}

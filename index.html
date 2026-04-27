@@ -1,0 +1,23 @@
+/**
+ * Raw response contract for the news provider sources endpoint.
+ */
+export interface SourcesResponse {
+  /** Provider response status (for example, "ok"). */
+  status: string;
+  /** Collection of raw source resources returned by the provider. */
+  sources: SourceResource[];
+}
+
+/**
+ * Raw source resource returned by the provider.
+ */
+export interface SourceResource {
+  /** Provider source identifier. */
+  id: string;
+  /** Display name of the source. */
+  name: string;
+  /** Source website URL. */
+  url: string;
+  /** Optional upstream logo URL when present in provider payloads. */
+  urlToLogo: string;
+}

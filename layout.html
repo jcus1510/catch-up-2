@@ -1,0 +1,26 @@
+/**
+ * Represents a news source in the News bounded context.
+ */
+export class Source {
+  /** Stable identifier returned by the upstream provider. */
+  id: string;
+  /** Human-readable source name shown in the UI. */
+  name: string;
+  /** Canonical source website URL used to open external content. */
+  url: string;
+  /** Resolved logo URL generated from the provider domain. */
+  urlToLogo: string;
+
+  /**
+   * Creates an empty source placeholder.
+   *
+   * @remarks
+   * The application layer fills this entity with provider data after hydration.
+   */
+  constructor() {
+    this.id = '';
+    this.name = '';
+    this.url = '';
+    this.urlToLogo = '';
+  }
+}
